@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RPF selbst testen</title><meta name="description" content="RPF unter Python installieren, das Wetterbeispiel validieren und den deterministischen Zustands-Trace ansehen."><link rel="canonical" href="https://forens1c.github.io/rpf-reference-point-function/selbsttest.html"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a><header><nav aria-label="Hauptnavigation"><a href="./">RPF</a><a href="selbsttest.html" aria-current="page">Selbsttest</a><a href="experiment.html">Experiment</a><a href="https://github.com/forens1c/rpf-reference-point-function">GitHub</a></nav></header><main id="inhalt"><p class="eyebrow">SCHNELLSTART · OHNE SPRACHMODELL</p><h1>RPF selbst testen</h1>
+<p>Voraussetzungen: Git, Python ab 3.11 und eine Shell. Für den Validator brauchst du weder ein Modell noch einen API-Schlüssel.</p>
+<pre><code>git clone https://github.com/forens1c/rpf-reference-point-function.git
+cd rpf-reference-point-function
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --no-deps .
+rpf validate examples/weather-input-0.2.json
+rpf trace examples/weather-input-0.2.json
+python -m unittest discover -s tests -v</code></pre>
+<p>Die Shell-Befehle sind für Linux/macOS geschrieben. Unter Windows kannst du sie in WSL ausführen.</p>
+<h2>Was sehe ich?</h2>
+<p><code>validate</code> prüft die Eingabe; <code>trace</code> zeigt den Zustandsablauf für denselben Fall. Beim Wetterbeispiel ist ein <code>PASS</code> zu erwarten; der Trace endet wieder in <code>IDLE</code>. Das ist keine Wettervorhersage. Die Testsuite prüft zusätzlich die mitgelieferten Verträge und Fälle. Die Befehle stammen aus der <a href="https://github.com/forens1c/rpf-reference-point-function#readme">Repo-Dokumentation</a>.</p>
+<p>Für den separat entwickelten Belegadapter geht es weiter zum <a href="experiment.html">Qwen-Experiment und Browser-Test</a>.</p></main><footer>PB Labs · Forschungsstand: 6. Dezember 2026</footer></body></html>
