@@ -1,0 +1,11 @@
+[
+  {"id":"time-A","group":"Zeitbezug","quote":"In der letzten Stunde vor Inkrafttreten der Sperre ging keine Anmeldung ein.","claim":"In der letzten Stunde vor Inkrafttreten der Sperre ging mindestens eine Anmeldung ein.","expected":"WIDERSPRICHT"},
+  {"id":"time-B","group":"Zeitbezug","quote":"In der letzten Stunde vor Inkrafttreten der Sperre ging keine Anmeldung ein.","claim":"In der letzten Stunde vor Inkrafttreten der Sperre ging keine Anmeldung ein.","expected":"STUETZT"},
+  {"id":"time-C","group":"Zeitbezug","quote":"In der letzten Stunde vor Inkrafttreten der Sperre ging keine Anmeldung ein.","claim":"In der ersten Stunde nach Inkrafttreten der Sperre ging mindestens eine Anmeldung ein.","expected":"OFFEN"},
+  {"id":"number-A","group":"Zahlenvergleich","quote":"Wasserverbrauch: Juni 180 m³, Juli 210 m³.","claim":"Im Juli war der Wasserverbrauch niedriger als im Juni.","expected":"WIDERSPRICHT"},
+  {"id":"number-B","group":"Zahlenvergleich","quote":"Wasserverbrauch: Juni 180 m³, Juli 210 m³.","claim":"Im Juli war der Wasserverbrauch höher als im Juni.","expected":"STUETZT"},
+  {"id":"number-C","group":"Zahlenvergleich","quote":"Wasserverbrauch: Juni 180 m³, Juli 210 m³.","claim":"Im August war der Wasserverbrauch höher als im Juli.","expected":"OFFEN"},
+  {"id":"window-A","group":"Verneinter Gegenbegriff","quote":"Das Fenster stand offen.","claim":"Das Fenster war geschlossen.","expected":"WIDERSPRICHT"},
+  {"id":"window-B","group":"Verneinter Gegenbegriff","quote":"Das Fenster stand offen.","claim":"Das Fenster war nicht geschlossen.","expected":"STUETZT"},
+  {"id":"window-C","group":"Verneinter Gegenbegriff","quote":"Das Fenster stand offen.","claim":"Die Tür war nicht geschlossen.","expected":"OFFEN"}
+]
