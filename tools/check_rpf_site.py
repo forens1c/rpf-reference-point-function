@@ -29,7 +29,7 @@ for path in sorted(ROOT.glob("*.html")):
     p.feed(path.read_text(encoding="utf-8"))
     assert p.canon == [BASE + ("" if path.name == "index.html" else path.name)]
     pages[path] = p
-assert {p.name for p in pages} == {"index.html", "selbsttest.html", "experiment.html"}
+assert {p.name for p in pages} == {"index.html", "selbsttest.html", "experiment.html", "experiment.en.html"}
 for path, page in pages.items():
     for href in page.links:
         url = urlsplit(href)
@@ -55,4 +55,4 @@ with zipfile.ZipFile(ROOT/"downloads/rpf-qwen-live.zip") as z:
     assert r["fixture_sha256"] == hashlib.sha256(cases).hexdigest()
     assert len(r["runs"]) == 9
     assert r["totals"]["unchecked"] == 0
-print("OK: 3 Seiten, Navigation, Canonicals, Sitemap und Experimentpaket.")
+print("OK: 4 Seiten, Navigation, Canonicals, Sitemap und Experimentpaket.")

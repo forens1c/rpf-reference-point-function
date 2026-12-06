@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local LLM Evidence Verification | RPF</title><meta name="description" content="A reproducible, nine-case Qwen3-4B experiment on evidence verification, contradiction and abstention when a source does not settle a claim."><link rel="canonical" href="https://forens1c.github.io/rpf-reference-point-function/experiment.en.html"><link rel="alternate" hreflang="de" href="https://forens1c.github.io/rpf-reference-point-function/experiment.html"><link rel="alternate" hreflang="en" href="https://forens1c.github.io/rpf-reference-point-function/experiment.en.html"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><nav aria-label="Main navigation"><a href="./" lang="de">RPF</a><a href="experiment.html" hreflang="de" lang="de">Deutsch</a><a href="https://github.com/forens1c/rpf-reference-point-function/blob/main/README.en.md">GitHub</a></nav></header>
+<main id="content">
+<p class="eyebrow">RPF · LOCAL LLM EXPERIMENT</p>
+<h1>Local LLM evidence verification: When should Qwen3-4B abstain?</h1>
+<p class="lead">Can a small local model leave a claim open when the source does not settle it, without missing a clear contradiction?</p>
+<p>RPF is the Reference Point Function project. This is a separate workshop experiment, not part of the production decision path or the deterministic RPF validator. It tests evidence judgments against supplied text, not general factual accuracy or hallucination detection across arbitrary model outputs.</p>
+<h2>One case worth looking at</h2>
+<p><strong>Source:</strong> “The window was open.”<br><strong>Claim:</strong> “The window was closed.”<br><strong>Expected:</strong> <code>CONTRADICTS</code>.<br><strong>Direct judgment:</strong> <code>CONTRADICTS</code>.<br><strong>With the first-stage gate:</strong> <code>OPEN</code>; the second stage was skipped.</p>
+<p>The quotes above are English translations; the runner uses the original German. Here the added gate did not correct a hallucination. It held back a clear counterexample.</p>
+<h2>What changed across the nine cases</h2>
+<ul><li>The direct comparison scored <strong>5/9</strong>, with <strong>0/3</strong> correctly left open.</li><li>With the decidability gate: <strong>7/9</strong> correct overall and <strong>3/3</strong> open cases correct, at the cost of the window contradiction.</li><li>The live adapter produced <strong>9/9</strong> formally valid reports and bound evidence in all <strong>5/5</strong> directional reports. One of those was still wrong: the model contradicted the claim that 210 m³ was higher than 180 m³.</li></ul>
+<p>The gate asks whether the supplied text settles the exact claim. If it does, a separate call judges the direction; Qwen then selects a sentence ID for a directional judgment. The adapter resolves the ID to UTF-8 byte offsets and checks the source binding. Each source in this test has only one candidate sentence, so the run verifies ID resolution, not retrieval among competing candidates. A valid report is not proof of truth or authorization to act.</p>
+<h2>Reproduce the local run</h2>
+<p><a href="downloads/rpf-qwen-live.zip">Download the experiment package</a> or open the <a href="downloads/cases.json">nine cases and expected judgments</a>. The ZIP contains the exact prompts, adapter, runner, instructions and reference results. Use Python 3.11+, Bash, <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b11897">llama.cpp b11897</a> and <a href="https://huggingface.co/Qwen/Qwen3-4B-GGUF/blob/main/Qwen3-4B-Q8_0.gguf">Qwen3-4B Q8_0</a>. The reference run used CPU inference, temperature 0 and seed 27.</p>
+<pre><code>python3 -m unittest -q
+LLAMA_SERVER=/path/to/llama-server \
+QWEN_GGUF=/path/to/Qwen3-4B-Q8_0.gguf \
+bash run-local.sh</code></pre>
+<p>See <a href="https://github.com/forens1c/rpf-reference-point-function/issues/21">Issue #21 for the test history</a>. Related work includes <a href="https://arxiv.org/abs/2506.09038">AbstentionBench</a> for unanswerable questions and <a href="https://aclanthology.org/2024.acl-long.585/">RAGTruth</a> for hallucination annotation in RAG. This nine-case diagnostic is not directly comparable to either benchmark.</p>
+</main><footer>PB Labs · Research snapshot: 6 December 2026</footer></body></html>

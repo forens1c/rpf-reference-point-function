@@ -2,6 +2,8 @@
 
 **Languages:** [Deutsch](README.md) · English
 
+**Project site:** [Local LLM evidence verification with Qwen3-4B](https://forens1c.github.io/rpf-reference-point-function/experiment.en.html) (nine-case diagnostic and reproducible download).
+
 A hypothetical cognitive architecture for metacognitive self-calibration,
 reference-frame classification, and decision-making under uncertainty.
 
