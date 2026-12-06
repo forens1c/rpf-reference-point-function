@@ -5,13 +5,14 @@
 <section aria-labelledby="modellboot">
 <h2 id="modellboot">Ein Beispiel: Das Modellboot</h2>
 <p>Zwei Anzeigen im Wellenbecken melden <strong>HIGH</strong> und <strong>LOW</strong>. Das klingt nach einem Widerspruch. Aber was messen die beiden Anzeigen überhaupt?</p>
+<p>Wenn ein KI-Agent zwei Messwerte vergleichen soll, muss zuerst klar sein, ob sie überhaupt dasselbe messen.</p>
 <p>Im Test ist das nicht dokumentiert. Der Validator meldet deshalb <code>NO_REFERENCE</code>: <strong>Der Bezug fehlt.</strong> Er entscheidet nicht, welche Anzeige recht hat.</p>
 <p><a href="https://github.com/forens1c/rpf-reference-point-function/blob/main/docs/TRANSFER_CASE_WAVE_TANK_NO_REFERENCE.md">Testfall und erwartetes Ergebnis ansehen</a></p>
 <details><summary>Zustandsablauf selbst anzeigen</summary><p>Nach der <a href="selbsttest.html">Installation aus dem Schnellstart</a> im Repo-Ordner ausführen:</p><pre><code>rpf trace examples/wave-tank-no-reference-input-0.2.json</code></pre></details>
 </section>
 <h2>RPF auf einen Blick</h2>
 <div class="cards">
-<section><h2>1. Die Idee</h2><p>Bevor ein System entscheidet, hält es fest, worauf sich die Aussage bezieht, was es beurteilen kann und welche Evidenz vorliegt. Reicht das nicht, soll es innehalten statt raten.</p><p><a href="https://github.com/forens1c/rpf-reference-point-function/blob/main/docs/AXIOMS.md">Vier Axiome im Repo</a></p></section>
+<section><h2>1. Die Idee</h2><p>Bevor ein System entscheidet, hält es fest, worauf sich die Aussage bezieht, was es beurteilen kann und welche Evidenz vorliegt. Reicht das nicht, soll es innehalten statt raten.</p><p><a href="https://github.com/forens1c/rpf-reference-point-function/blob/main/docs/AXIOMS.md">Vier Grundannahmen des Entwurfs (Axiome)</a></p></section>
 <section><h2>2. Der implementierte Kern</h2><p>Der Python-Validator prüft strukturierte Eingaben nach festen Regeln. Der Zustandsautomat protokolliert die Übergänge und zeigt, wie das Ergebnis zustande kommt. Dafür ist kein Sprachmodell nötig.</p><p><a href="selbsttest.html">Selbsttest mit dem Wetterbeispiel</a></p></section>
 <section><h2>3. Die Werkstatt</h2><p>Mit Qwen testen wir, ob ein lokales Modell Belegstellen finden und bei fehlender Evidenz offen bleiben kann. Der separate Belegadapter prüft die Quellbindung, nicht die Wahrheit des Urteils. Ein Vorschlag ist keine Freigabe.</p><p><a href="experiment.html">Qwen-Experiment und Browser-Anleitung</a></p></section>
 </div>
