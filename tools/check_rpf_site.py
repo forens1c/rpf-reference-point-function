@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
-import hashlib, json, zipfile
+import hashlib, json, re, zipfile
 
 ROOT = Path(__file__).resolve().parents[1] / "website"
 BASE = "https://forens1c.github.io/rpf-reference-point-function/"
@@ -25,6 +25,10 @@ class Page(HTMLParser):
 
 pages = {}
 for path in sorted(ROOT.glob("*.html")):
+    # Search Console verification files are ownership proofs, not pages.
+    if re.fullmatch(r"google[0-9a-f]{16}\.html", path.name):
+        assert path.read_text(encoding="utf-8").strip() == f"google-site-verification: {path.name}"
+        continue
     p = Page()
     p.feed(path.read_text(encoding="utf-8"))
     assert p.canon == [BASE + ("" if path.name == "index.html" else path.name)]
